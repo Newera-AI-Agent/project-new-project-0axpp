@@ -14,6 +14,7 @@ class FlappyBirdApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flappy Bird',
       debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
