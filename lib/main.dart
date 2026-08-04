@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 void main() {
@@ -142,14 +143,14 @@ class GamePainter extends CustomPainter {
       canvas.drawRect(pipe.bottomPipe, pipePaint);
 
       final topLip = Rect.fromLTWH(
-          pipe.x - 4, pipe.gapY - pipe.gapSize / 2 - 20, pipe.width + 8, 20);
+          pipe.x - 4, pipe.gapY - _Pipe.gapSize / 2 - 20, _Pipe.width + 8, 20);
       final bottomLip = Rect.fromLTWH(
-          pipe.x - 4, pipe.gapY + pipe.gapSize / 2, pipe.width + 8, 20);
+          pipe.x - 4, pipe.gapY + _Pipe.gapSize / 2, _Pipe.width + 8, 20);
       canvas.drawRect(topLip, pipeLipPaint);
       canvas.drawRect(bottomLip, pipeLipPaint);
 
       canvas.drawRect(
-          Rect.fromLTWH(pipe.x + 4, 0, 6, pipe.gapY - pipe.gapSize / 2),
+          Rect.fromLTWH(pipe.x + 4, 0, 6, pipe.gapY - _Pipe.gapSize / 2),
           pipeHighlightPaint);
     }
 
@@ -159,20 +160,20 @@ class GamePainter extends CustomPainter {
     final birdPupilPaint = Paint()..color = Colors.black;
 
     canvas.drawOval(
-        Rect.fromLTWH(bird.x, bird.y + 2, bird.width, bird.height - 4),
+        Rect.fromLTWH(_Bird.x, bird.y + 2, _Bird.width, _Bird.height - 4),
         birdBodyPaint);
 
     final wingFlap = sin(bird.velocity * 2) * 8;
     canvas.drawOval(
-        Rect.fromLTWH(bird.x + bird.width * 0.5,
-            bird.y + bird.height * 0.3 + wingFlap, 14, 8),
+        Rect.fromLTWH(_Bird.x + _Bird.width * 0.5,
+            bird.y + _Bird.height * 0.3 + wingFlap, 14, 8),
         birdWingPaint);
 
-    canvas.drawCircle(Offset(bird.x + bird.width - 8, bird.y + 8), 5, birdEyePaint);
-    canvas.drawCircle(Offset(bird.x + bird.width - 6, bird.y + 8), 2.5, birdPupilPaint);
+    canvas.drawCircle(Offset(_Bird.x + _Bird.width - 8, bird.y + 8), 5, birdEyePaint);
+    canvas.drawCircle(Offset(_Bird.x + _Bird.width - 6, bird.y + 8), 2.5, birdPupilPaint);
 
     canvas.drawOval(
-        Rect.fromLTWH(bird.x + bird.width - 6, bird.y + 12, 8, 6),
+        Rect.fromLTWH(_Bird.x + _Bird.width - 6, bird.y + 12, 8, 6),
         Paint()..color = Colors.deepOrange);
 
     final groundPainter = GroundPainter(
